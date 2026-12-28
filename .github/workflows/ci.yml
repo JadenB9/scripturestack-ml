@@ -28,7 +28,9 @@ jobs:
 
       # torch and sentence-transformers are left out on purpose: the tests mock the model.
       - name: Install
-        run: pip install fastapi==0.141.1 pydantic==2.13.4 -r requirements-dev.txt
+        run: |
+          grep -vE '^(torch|sentence-transformers)=' requirements.txt > light.txt
+          pip install -r light.txt -r requirements-dev.txt
 
       - name: Lint
         run: ruff check .
